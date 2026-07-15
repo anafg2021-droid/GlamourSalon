@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Salón | Cuidado y Estética Profesional</title>
+    <!-- CSS Propio -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome para el carrito y WhatsApp -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN SEMÁNTICA -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Glamour <span>Salón</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#citas" class="btn-nav">Reservar Cita</a></li>
+                    <!-- Elemento del Carrito en el Menú -->
+                    <li class="cart-menu-item" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-counter">0</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main>
+        <!-- SECCIÓN DE INICIO CON CARRUSEL DE IMÁGENES (HTML + CSS Scroll Snap) -->
+        <section id="inicio" class="hero-carousel-container">
+            <div class="carousel-wrapper">
+                <div class="carousel-slide" id="slide1">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1350&q=80" alt="Estilismo de Cabello">
+                    <div class="hero-content">
+                        <h2>Tu belleza en manos profesionales</h2>
+                        <p>Especialistas en el cuidado integral de tu cabello, piel y uñas.</p>
+                        <a href="#citas" class="btn-primary">Agenda tu Cita en Línea</a>
+                    </div>
+                </div>
+                <div class="carousel-slide" id="slide2">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1350&q=80" alt="Manicura Profesional">
+                    <div class="hero-content">
+                        <h2>Uñas Perfectas, Estilo Único</h2>
+                        <p>Tratamientos de spa y diseños vanguardistas para tus manos.</p>
+                        <a href="#servicios" class="btn-primary">Ver Catálogo</a>
+                    </div>
+                </div>
+                <div class="carousel-slide" id="slide3">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1350&q=80" alt="Estética Facial">
+                    <div class="hero-content">
+                        <h2>Revitaliza tu Piel</h2>
+                        <p>Tratamientos de hidratación profunda y estética avanzada.</p>
+                        <a href="#citas" class="btn-primary">Reservar Ahora</a>
+                    </div>
+                </div>  
+            </div> 
+           <!-- Controles del carrusel -->
+<div class="carousel-nav">
+    <a href="#slide1" class="carousel-dot" aria-label="Ir a la diapositiva 1" title="Diapositiva 1"></a>
+    <a href="#slide2" class="carousel-dot" aria-label="Ir a la diapositiva 2" title="Diapositiva 2"></a>
+    <a href="#slide3" class="carousel-dot" aria-label="Ir a la diapositiva 3" title="Diapositiva 3"></a>
+</div>
+        </section>
+
+        <!-- SECCIÓN DE SERVICIOS (CATÁLOGO CON EFECTO ZOOM E INTERACTIVOS) -->
+        <section id="servicios" class="services-section">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <p class="section-subtitle">Ofrecemos una atención personalizada para resaltar tu imagen personal.</p>
+                
+                <div class="services-grid">
+                    <!-- Tarjeta 1 -->
+                    <div class="service-card" data-id="1" data-name="Cuidado del Cabello" data-price="25.00">
+                        <div class="zoom-container">
+                            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80" alt="Cuidado del Cabello" class="service-img">
+                        </div>
+                        <div class="service-info">
+                            <h3>Cuidado del Cabello</h3>
+                            <p>Cortes modernos, peinados, tintes y tratamientos capilares avanzados.</p>
+                            <p class="price">B/. 25.00</p>
+                            <button class="btn-add-cart" onclick="addToCart(1)">Agregar al Carrito</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="service-card" data-id="2" data-name="Manicura y Pedicura" data-price="15.00">
+                        <div class="zoom-container">
+                            <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=600&q=80" alt="Manicura" class="service-img">
+                        </div>
+                        <div class="service-info">
+                            <h3>Manicura y Pedicura</h3>
+                            <p>Diseño de uñas, gelish y tratamientos de spa para manos y pies.</p>
+                            <p class="price">B/. 15.00</p>
+                            <button class="btn-add-cart" onclick="addToCart(2)">Agregar al Carrito</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="service-card" data-id="3" data-name="Tratamiento Facial" data-price="40.00">
+                        <div class="zoom-container">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Estética Facial" class="service-img">
+                        </div>
+                        <div class="service-info">
+                            <h3>Tratamiento Facial</h3>
+                            <p>Limpieza profunda, exfoliación e hidratación con tecnología de punta.</p>
+                            <p class="price">B/. 40.00</p>
+                            <button class="btn-add-cart" onclick="addToCart(3)">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN NOSOTROS -->
+        <section id="nosotros" class="about-section">
+            <div class="container about-container">
+                <div class="about-text">
+                    <h2>Sobre Nuestro Salón</h2>
+                    <p>Somos un establecimiento dedicado exclusivamente al cuidado de la imagen personal y el bienestar general en Ciudad de Panamá. Nuestro equipo está conformado por estilistas altamente capacitados que transformarán tu look asegurando una experiencia relajante.</p>
+                    <div class="info-badges">
+                        <div class="badge">🕒 <strong>Horario:</strong> Lun - Sáb: 9:00 AM - 7:00 PM</div>
+                        <div class="badge">📍 <strong>Ubicación:</strong> Vía España, Edificio Glamour, Panamá</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE FORMULARIO DE CITAS / PEDIDO -->
+        <section id="citas" class="booking-section">
+            <div class="container form-container">
+                <h2 class="section-title">Reserva tu Cita / Pedido</h2>
+                <p class="section-subtitle">Completa tus datos. Si tienes servicios en el carrito, se procesarán juntos.</p>
+                
+                <form id="booking-form" class="booking-form" onsubmit="sendReservation(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" placeholder="Ej. Yenis Cedeño" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de Contacto (Panamá)</label>
+                        <input type="tel" id="telefono" placeholder="Ej. 6000-0000" pattern="[0-9]{4}-[0-9]{4}|[0-9]{8}" title="Formato válido de 8 dígitos (ej. 61234567 o 6123-4567)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicio">Servicio Principal de Cita</label>
+                        <select id="servicio" required>
+                            <option value="">-- Elige una opción --</option>
+                            <option value="Cuidado del Cabello">Cuidado del Cabello</option>
+                            <option value="Manicura y Pedicura">Manicura y Pedicura</option>
+                            <option value="Tratamiento Facial">Tratamiento Facial</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora">Hora</label>
+                            <input type="time" id="hora" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar Reservación por WhatsApp</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- PANEL LATERAL FLOTANTE DEL CARRITO DE COMPRAS -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Mi Pedido</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cart-items-container" class="cart-items-container">
+            <!-- Los productos agregados aparecerán aquí de forma dinámica -->
+            <p class="empty-cart-msg">El carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Estimado:</span>S
+                <span id="cart-total-price">B/. 0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutCart()">Confirmar y Pedir por WhatsApp</button>
+        </div>
+    </div>
+
+ <!-- BOTÓN FLOTANTE DE WHATSAPP (SOPORTE DIRECTO) -->
+<a href="https://wa.me/50760000000?text=Hola,%20quisiera%20saber%20más%20sobre%20los%20servicios%20de%20Glamour%20Salón" class="whatsapp-float" target="_blank" title="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    <span class="sr-only">Contactar por WhatsApp</span>
+</a> 
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 Glamour Salón. Todos los derechos reservados.</p>
+            <p>Diseñado para el Curso de Desarrollo Web - Universidad de Panamá.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE JAVASCRIPT DINÁMICA (Carrito, Navegación y WhatsApp Integrado) -->
+    <script>
+        // --- 1. SCRIPT DE CARRITO DE COMPRAS ---
+        let cart = [];
+        const products = {
+            1: { name: "Cuidado del Cabello", price: 25.00 },
+            2: { name: "Manicura y Pedicura", price: 15.00 },
+            3: { name: "Tratamiento Facial", price: 40.00 }
+        };
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(productId) {
+            const product = products[productId];
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id: productId, name: product.name, price: product.price, quantity: 1 });
+            }
+            updateCartUI();
+            
+            // Efecto visual rápido al agregar
+            const badge = document.getElementById('cart-counter');
+            badge.style.transform = 'scale(1.3)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 200);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cart-items-container');
+            const totalCounter = document.getElementById('cart-counter');
+            const totalPriceElement = document.getElementById('cart-total-price');
+            
+            itemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p class="empty-cart-msg">El carrito está vacío</p>';
+                totalCounter.innerText = 0;
+                totalPriceElement.innerText = 'B/. 0.00';
+                return;
+            }
+
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                totalQty += item.quantity;
+                totalPrice += (item.price * item.quantity);
+
+                const itemHTML = `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>${item.quantity}x - B/. ${item.price.toFixed(2)}</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">&times;</button>
+                    </div>
+                `;
+                itemsContainer.insertAdjacentHTML('beforeend', itemHTML);
+            });
+
+            totalCounter.innerText = totalQty;
+            totalPriceElement.innerText = `B/. ${totalPrice.toFixed(2)}`;
+        }
+
+        // Enviar pedido del Carrito por WhatsApp
+        function checkoutCart() {
+            if (cart.length === 0) {
+                alert("Tu carrito está vacío.");
+                return;
+            }
+            
+            let message = "¡Hola Glamour Salón! Me gustaría reservar los siguientes servicios de mi carrito:\n\n";
+            let total = 0;
+            cart.forEach(item => {
+                message += `- ${item.quantity}x ${item.name} (B/. ${item.price.toFixed(2)} c/u)\n`;
+                total += (item.price * item.quantity);
+            });
+            message += `\n*Total Estimado:* B/. ${total.toFixed(2)}\n\n¿Tienen disponibilidad disponible esta semana?`;
+            
+            const encodedText = encodeURIComponent(message);
+            window.open(`https://wa.me/50760000000?text=${encodedText}`, '_blank');
+        }
+
+        // --- 2. SCRIPT DE RESERVACIONES DE FORMULARIO ---
+        function sendReservation(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const servicio = document.getElementById('servicio').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+
+            const textMessage = `Hola Glamour Salón, deseo reservar una cita:\n\n` +
+                                `👤 *Cliente:* ${nombre}\n` +
+                                `📞 *Teléfono:* ${telefono}\n` +
+                                `💆‍♀️ *Servicio:* ${servicio}\n` +
+                                `📅 *Fecha:* ${fecha}\n` +
+                                `🕒 *Hora:* ${hora}`;
+
+            const encodedMsg = encodeURIComponent(textMessage);
+            window.open(`https://wa.me/50760000000?text=${encodedMsg}`, '_blank');
+        }
+
+        // --- 3. DESTACAR ENLACE ACTIVO EN LA NAVEGACIÓN ---
+        const links = document.querySelectorAll('nav ul li a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                if(!this.classList.contains('btn-nav')) {
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
